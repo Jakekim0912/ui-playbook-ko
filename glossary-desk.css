@@ -59,3 +59,11 @@
 }
 @media(min-width:761px){.dd-detail .ge-stage[data-kind=bounce] .ge-demo-dot,.dd-detail .ge-stage[data-kind=bounce] .ge-demo-dot~i{top:18px}}
 @media print{.dd-desk,.dd-library-top button{display:none!important}#dd-library[hidden],#dd-library>section[hidden]{display:block!important}#dd-library .gd-demohead{display:none!important}}
+
+.rd-gloss main>section.dd-desk{background:none;border:0;border-radius:0;box-shadow:none}
+.dd-detail .ge-stage[data-kind=autocomplete],.dd-detail .ge-stage[data-kind=combobox]{flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;min-height:120px}
+.dd-detail .ge-stage[data-kind=autocomplete] .ge-pop,.dd-detail .ge-stage[data-kind=combobox] .ge-pop{display:flex;align-items:center;gap:8px;width:min(100%,340px);font-size:.84rem;padding:8px 11px;background:white;border:1px solid #aebbe7;border-radius:7px;color:#273565;box-shadow:0 3px 9px #25276314}
+.dd-detail .ge-stage[data-kind=autocomplete] .ge-pop::before,.dd-detail .ge-stage[data-kind=combobox] .ge-pop::before{content:'⌕';font-size:1.15rem;color:#465ab0}
+.dd-detail .ge-stage[data-kind=autocomplete] b,.dd-detail .ge-stage[data-kind=combobox] b{display:block;width:min(100%,340px);padding:6px 10px;border:1px solid #c5d0ee;background:#edf1ff;border-radius:6px;color:#253985}
+.dd-detail .ge-stage[data-kind=drawer] .ge-pop{display:grid;align-self:stretch;place-items:center;min-width:31%;padding:8px}
+.dd-detail .ge-stage[data-kind=drawer] .ge-side{min-width:24%;justify-content:center}

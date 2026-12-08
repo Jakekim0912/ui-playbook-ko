@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id), desk=$('finder'), host=$('dd-selected')
 const mobile=matchMedia('(max-width:760px)');
 const sections=Array.from(library.querySelectorAll(':scope > section'));
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let data,active=null,savedDetail=false,openedBy=null,forceActive=false;
+let data,active=null,savedDetail=false,openedBy=null;
 let wanted=new URL(location.href).searchParams.get('term');
 function url(term,hash,replace=true){
  const u=new URL(location.href);
@@ -33,7 +33,7 @@ function showSelected(ko,explicit,focus=true){
  let index=data.list.findIndex(({r})=>r[1]===ko);
  while(index>=data.limit&&!$('moreResults').hidden)$('moreResults').click();
  const was=desk.hasAttribute('data-mobile-detail');
- active=ko;forceActive=explicit;
+ active=ko;
  if(explicit){
   desk.setAttribute('data-mobile-detail','');
   url(active,'finder',!mobile.matches||was);
@@ -44,7 +44,7 @@ function showSelected(ko,explicit,focus=true){
  if(focus){const heading=$('dd-term-title');heading?.focus({preventScroll:true});if(mobile.matches)desk.scrollIntoView({block:'start'});}
 }
 function openList(focus=true,changeURL=true){
- desk.removeAttribute('data-mobile-detail');forceActive=false;
+ desk.removeAttribute('data-mobile-detail');
  if(changeURL)url(null,'finder');
  if(focus){const row=listNode.querySelector('[aria-current=true]')||input;row.focus({preventScroll:true});row.scrollIntoView({block:'center'});}
 }
@@ -72,7 +72,7 @@ function closeLibrary(setURL=true,focus=true){
  library.hidden=true;desk.hidden=false;sections.forEach(s=>s.hidden=false);
  if(setURL)url(savedDetail?active:null,'finder');
  if(focus){
-  const target=openedBy?.isConnected?openedBy:($('dd-term-title')||input);
+  const target=openedBy?.isConnected?openedBy:(!mobile.matches||savedDetail?($('dd-term-title')||input):input);
   target.focus({preventScroll:true});target.scrollIntoView({block:'center'});
  }
  openedBy=null;
@@ -83,7 +83,7 @@ window.GlossaryDesk={update(next){
  const prev=active;
  const matchingWanted=first&&wanted&&seek(wanted);
  active=(matchingWanted?wanted:seek(active)?active:next.list[0]?.r[1])??null;
- if(matchingWanted){desk.setAttribute('data-mobile-detail','');forceActive=true;}
+ if(matchingWanted){desk.setAttribute('data-mobile-detail','');}
  if(!active)desk.removeAttribute('data-mobile-detail');
  list();
  if(first||prev!==active||!host.firstElementChild||host.dataset.count!==String(data.list.length)){
