@@ -35,6 +35,7 @@ function callout(target,term){
   const container=target.closest('.tile,.lab,section')||target;
   const head=container.querySelector('h2,h3');
   if(head)head.after(tip);else container.prepend(tip);
+  requestAnimationFrame(()=>{if(!tip.isConnected)return;const top=tip.getBoundingClientRect().top;if(top<8||top>=innerHeight*.65)tip.scrollIntoView({block:'start'});});
 }
 const animated=new WeakMap();
 function runMotion(stage,k){
