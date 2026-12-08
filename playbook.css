@@ -8,3 +8,5 @@ main.rd-shell, .rd-gloss main,.rd-lab main{max-width:1320px;margin:auto;padding:
 @media(max-width:390px){.rd-barin{padding:8px 12px;gap:2px 5px}.rd-links a{padding:4px 7px}.rd-shot{padding:7px}.rd-tabs button{padding:4px 8px}.rd-scene{height:80px}}
 @media(prefers-reduced-motion:reduce){.rd-tile{transition:none}.rd-tile:hover{transform:none}}
 .rd-actions small{align-self:center;color:#eee6ff}
+
+.rd-hero .rd-explain{color:#eee6ff;max-width:none;margin:9px 0 0;word-break:normal}
